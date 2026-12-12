@@ -10,7 +10,9 @@ export function ProjectShowcase({ project, labels }: { project: Project; labels:
   const [frame, setFrame] = useState(0);
   const [opened, setOpened] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
-  const image = project.images[frame];
+  const frames = [project.cover, ...project.images];
+  const image = frames[frame];
+  const enlargeLabel = frame === 0 ? labels.enlargeArtwork : labels.enlarge;
 
   return (
     <div className="showcase">
@@ -31,27 +33,26 @@ export function ProjectShowcase({ project, labels }: { project: Project; labels:
           ))}
         </div>
       ) : (
-        <button type="button" className="preview" onClick={() => {
+        <button type="button" className={frame === 0 ? "preview preview-cover" : "preview"} onClick={() => {
           setOpened(true);
           dialog.current?.showModal();
-        }} aria-label={`${labels.enlarge} · ${project.name} · ${image.label}`}>
+        }} aria-label={`${enlargeLabel} · ${project.name} · ${image.label}`} style={{ aspectRatio: `${image.width} / ${image.height}` }}>
           <Image key={image.src} src={image.src} alt={image.alt} fill unoptimized />
-          <span aria-hidden="true" className="expand diagonal-arrow">↗</span>
+          <span aria-hidden="true" className="expand">{enlargeLabel} <span className="diagonal-arrow">↗</span></span>
         </button>
       )}
       <div className="showcase-caption">
         {engineering ? <span>{labels.architecture}</span> :
           <div className="frames" role="group" aria-label={`${labels.screenshots} · ${project.name}`}>
-            {project.images.length === 1 ? <span>{image.label}</span> : project.images.map((item, index) => (
+            {frames.map((item, index) => (
               <button type="button" key={item.src} aria-pressed={frame === index} onClick={() => setFrame(index)}>{item.label}</button>
             ))}
           </div>
         }
-        <a href={project.url} target="_blank" rel="noreferrer">{labels.live} <span aria-hidden="true" className="diagonal-arrow">↗</span></a>
       </div>
       <dialog ref={dialog} className="lightbox" aria-label={`${project.name} · ${image.label}`} onClose={() => setOpened(false)}>
         <form method="dialog"><button type="submit" autoFocus>{labels.close} <span aria-hidden="true">×</span></button></form>
-        {opened && <Image src={image.src} alt={image.alt} width={1600} height={900} unoptimized />}
+        {opened && <Image src={image.src} alt={image.alt} width={image.width} height={image.height} unoptimized />}
       </dialog>
     </div>
   );

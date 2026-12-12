@@ -3,7 +3,7 @@ import { portfolioCopy, type Locale } from "./portfolio-copy";
 
 const resume = "/Yousef-Hegazy-Resume.pdf";
 const email = "yousefashraf14725@gmail.com";
-const linkedin = "https://www.linkedin.com/in/yousef-ashraf-hegazy";
+const linkedin = "https://www.linkedin.com/in/yousef-ashraf-hegazy/";
 const github = "https://github.com/Yousef-Hegazy";
 
 function ResumeLink({ label }: { label: string }) {
@@ -95,6 +95,9 @@ export function Portfolio({ locale }: { locale: Locale }) {
                   <ul className="stack" aria-label={copy.stack}>
                     {project.stack.map((technology) => <li key={technology}><bdi>{technology}</bdi></li>)}
                   </ul>
+                  <a className="project-link" href={project.url} target="_blank" rel="noreferrer" aria-label={`${copy.showcase.live} · ${project.name}`}>
+                    {copy.showcase.live} <span className="diagonal-arrow" aria-hidden="true">↗</span>
+                  </a>
                 </div>
                 <ProjectShowcase project={project} labels={copy.showcase} />
               </article>
@@ -146,7 +149,10 @@ export function Portfolio({ locale }: { locale: Locale }) {
                 <p className="index"><span className="record-dot" /> {copy.contact}</p>
                 <h2 id="contact-title">{copy.contactTitle}<span>.</span></h2>
                 <p>{copy.contactIntro}</p>
-                <a className="contact-email" href={`mailto:${email}`}><bdi>{email}</bdi> <span className="diagonal-arrow" aria-hidden="true">↗</span></a>
+                <div className="contact-links">
+                  <a className="contact-email" href={`mailto:${email}`}><bdi>{email}</bdi> <span className="diagonal-arrow" aria-hidden="true">↗</span></a>
+                  <a href={linkedin} target="_blank" rel="noreferrer">{copy.linkedin} <span className="diagonal-arrow" aria-hidden="true">↗</span></a>
+                </div>
               </div>
               <ResumeLink label={copy.downloadResume} />
             </div>
@@ -154,7 +160,6 @@ export function Portfolio({ locale }: { locale: Locale }) {
               <a href="#top" className="wordmark"><span aria-hidden="true" dir="ltr">YH</span> {fullName}</a>
               <div>
                 <LocaleLink locale={locale} hash="#contact" />
-                <a href={linkedin} target="_blank" rel="noreferrer" lang="en">LinkedIn <span className="diagonal-arrow" aria-hidden="true">↗</span></a>
                 <a href={github} target="_blank" rel="noreferrer" lang="en">GitHub <span className="diagonal-arrow" aria-hidden="true">↗</span></a>
               </div>
             </footer>
