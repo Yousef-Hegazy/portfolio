@@ -29,8 +29,7 @@ changes only grammar and world will fail it.
 | Build | Grammar | Nav treatment | Hero device | Act-sequence shape | Close pattern | Signature move | World | Port |
 |---|---|---|---|---|---|---|---|---|
 
-*(empty: your first build has nothing to clear, so build whatever the interview
-points at. From the second onwards, this table is the constraint.)*
+| Yousef Hegazy | Engineering exhibit | Direct section links plus CV | Project map with three selectable markers | Free scroll, reveals, disclosures, timeline, color cut | Signed lavender contact panel | Each marker reshapes the knot around a live case study link | Violet chrome | 4517 |
 
 ---
 

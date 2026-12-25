@@ -1,3 +1,4 @@
+import { Sculpture } from "./sculpture";
 import { ProjectShowcase } from "./project-showcase";
 import { portfolioCopy, type Locale } from "./portfolio-copy";
 
@@ -16,26 +17,6 @@ function LocaleLink({ locale, hash = "" }: { locale: Locale; hash?: string }) {
     : <a className="locale-switch" href={`/${hash}`} hrefLang="en" lang="en" dir="ltr">English</a>;
 }
 
-function HeroArtwork() {
-  return (
-    <figure className="hero-art" aria-hidden="true">
-      <div className="art-grid" />
-      <div className="art-orbit art-orbit-one" />
-      <div className="art-orbit art-orbit-two" />
-      <div className="art-plane plane-base"><i /></div>
-      <div className="art-plane plane-mid"><i /></div>
-      <div className="art-plane plane-top"><i /></div>
-      <div className="hero-capture capture-khadamat"><span /></div>
-      <div className="hero-capture capture-onekit"><span /></div>
-      <div className="hero-capture capture-iscope"><span /></div>
-      <span className="art-cross art-cross-one">+</span>
-      <span className="art-cross art-cross-two">+</span>
-      <span className="art-cross art-cross-three">+</span>
-      <span className="art-cross art-cross-four">+</span>
-    </figure>
-  );
-}
-
 export function Portfolio({ locale }: { locale: Locale }) {
   const copy = portfolioCopy[locale];
   const fullName = `${copy.firstName} ${copy.lastName}`;
@@ -48,6 +29,7 @@ export function Portfolio({ locale }: { locale: Locale }) {
           <a href="#top" className="wordmark" aria-label={`${fullName} · ${copy.home}`}><span aria-hidden="true" dir="ltr">YH</span> {fullName}</a>
           <nav aria-label={copy.navigation}>
             <a href="#work">{copy.work}</a>
+            <a href="#skills">{copy.capabilitiesTitle}</a>
             <a href="#experience">{copy.experienceTitle}</a>
             <a href="#contact">{copy.contact}</a>
           </nav>
@@ -59,7 +41,7 @@ export function Portfolio({ locale }: { locale: Locale }) {
       </header>
 
       <main id="main">
-        <section className="hero-sequence" id="top" aria-labelledby="hero-title">
+        <section data-sc-act="flow" className="hero-sequence" id="top" aria-labelledby="hero-title">
           <div className="hero shell">
             <div className="hero-copy">
               <p className="index"><span className="record-dot" /> {copy.role}</p>
@@ -70,7 +52,9 @@ export function Portfolio({ locale }: { locale: Locale }) {
                 <a className="text-link" href="#work">{copy.explore} <span className="diagonal-arrow" aria-hidden="true">↗</span></a>
               </div>
             </div>
-            <HeroArtwork />
+            <Sculpture locale={locale} projects={copy.projects.map(({ id, name, cover }) => ({
+              id, name, image: cover.src,
+            }))} />
             <div className="hero-facts">
               <span><strong>{copy.years}</strong>{copy.yearsDetail}</span>
               <span><strong>{copy.location}</strong> · {copy.availability}</span>
@@ -78,14 +62,14 @@ export function Portfolio({ locale }: { locale: Locale }) {
           </div>
         </section>
 
-        <section id="work" className="work section" aria-labelledby="work-title">
+        <section data-sc-act="flow" id="work" className="work section" aria-labelledby="work-title">
           <div className="shell">
             <div className="section-intro">
               <h2 id="work-title">{copy.workTitle}<span>.</span></h2>
               <p>{copy.workIntro}</p>
             </div>
             {copy.projects.map((project) => (
-              <article className={`case case-${project.id}`} aria-labelledby={`${project.id}-name`} key={project.id}>
+              <article id={project.id} tabIndex={-1} className={`case case-${project.id}`} aria-labelledby={`${project.id}-name`} key={project.id}>
                 <div className="case-copy">
                   <p className="index case-index">{project.sector}</p>
                   <h3 id={`${project.id}-name`}><bdi>{project.name}</bdi></h3>
@@ -105,22 +89,7 @@ export function Portfolio({ locale }: { locale: Locale }) {
           </div>
         </section>
 
-        <section id="experience" className="section experience shell" aria-labelledby="experience-title">
-          <div className="section-intro">
-            <h2 id="experience-title">{copy.experienceTitle}<span>.</span></h2>
-            <p>{copy.experienceIntro}</p>
-          </div>
-          <div className="timeline">
-            {copy.experience.map((job) => (
-              <article className="job" key={job.title}>
-                <div><p className="index">{job.period}</p><p className="job-company">{job.company}</p></div>
-                <div><h3>{job.title}</h3><p>{job.summary}</p>{job.detail && <p>{job.detail}</p>}</div>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="section capabilities" aria-labelledby="capabilities-title">
+        <section data-sc-act="flow" id="skills" className="section capabilities" aria-labelledby="capabilities-title">
           <div className="shell capability-layout">
             <div>
               <h2 id="capabilities-title">{copy.capabilitiesTitle}<span>.</span></h2>
@@ -142,7 +111,22 @@ export function Portfolio({ locale }: { locale: Locale }) {
           </div>
         </section>
 
-        <section id="contact" className="section contact" aria-labelledby="contact-title">
+        <section data-sc-act="flow" id="experience" className="section experience shell" aria-labelledby="experience-title">
+          <div className="section-intro">
+            <h2 id="experience-title">{copy.experienceTitle}<span>.</span></h2>
+            <p>{copy.experienceIntro}</p>
+          </div>
+          <div className="timeline">
+            {copy.experience.map((job) => (
+              <article className="job" key={job.title}>
+                <div><p className="index">{job.period}</p><p className="job-company">{job.company}</p></div>
+                <div><h3>{job.title}</h3><p>{job.summary}</p>{job.detail && <p>{job.detail}</p>}</div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section data-sc-act="flow" id="contact" className="section contact" aria-labelledby="contact-title">
           <div className="shell">
             <div className="contact-inner">
               <div>

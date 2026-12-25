@@ -1,5 +1,94 @@
 # Yousef Hegazy portfolio brief
 
+## Project discovery revision
+
+“I don't like how people are stuck scrolling in the hero section, when there is literally nothing happening besides the shape moving...”
+
+“You know game websites? They look premium and fun to discover like a mini game right?”
+
+This supersedes the pinned opening below. Every scroll moves the document.
+The peak is optional and immediate. Pick a marker and the metal knot opens
+around that project's artwork. Each selection changes its color, offers a
+direct link to the case study and marks that discovery for this visit.
+The three markers stay available in any order. Escape and the close button
+return to the initial shape. Regular navigation works independently.
+
+The revised curve is curiosity at the markers, surprise at a chosen reveal,
+then confidence from the work, clarity about skills and a direct invitation.
+The first beat now uses pointer and keyboard selection. All later beats
+retain their devices. This replaces the first iteration of the same build.
+
+The final run sampled 24 positions per mode with no dead scroll detected.
+Inspected the [desktop](desktop.webp), [mobile](mobile.webp), [reduced motion](reduced.webp)
+and [discovery](discovery.webp) views. All three previews, Escape, first
+case navigation and ordinary scrolling worked at 1366, 390 and 320 pixels.
+The earlier design and testing notes below are historical.
+
+## Three.js revision
+
+“I want a wow effect on people no subtle things”
+
+Self-authored under explicit creative delegation. Interview answers, verbatim
+
+1. “Take creative control of all eight decisions”
+2. “they should see who i am, my work, skills, and contact + cv download”
+3. “Opening and first scroll”
+4. “me and my skills?”
+5. “get creative”
+6. “premium, and you can change the colors if you wish, i am not particularly attatched to them”
+7. “whichever is best for a portfiolio and gives more discovery and easier ux for users”
+8. “you can generate images using the existing ones, and even generate images outside fo the provided ones.”
+
+Authored decisions
+
+1. Sculptural, orbital, electric, precise.
+2. Name and role → products → skills → career → contact and CV.
+3. Immediate impact and a first-scroll crescendo, then room for reading.
+4. Curiosity at the intertwined metal, surprise when it separates, confidence
+   in the product demonstrations, clarity from the expandable skills,
+   trust from the timeline and resolve at the contact panel.
+5. A knot of machined slices unwinds into a full stack.
+6. Bold technical editorial with violet chrome on ink.
+7. Distinct scenes, with only the sculpture pinned.
+8. Reuse real captures, bilingual copy and résumé. Render geometry locally.
+
+Peak in the opening. It's the site where a metal knot unravels into a stack
+of layers as you scroll. No empty holds.
+
+The engineering exhibit opens on a live object beside the identity, uses
+direct section links, pairs every product with inspectable evidence, and
+ends with a signed contact panel. No forced tour or hidden case navigation.
+Filmic and continuous journeys delay access. Chaptered editorial excludes
+opening media. Live surface and split stage require persistent framing.
+Poster and cutlist interrupt the case studies. Catalog requires an object index.
+The fingerprint registry is empty.
+
+| Beat | Device | Purpose |
+| --- | --- | --- |
+| Identity | Pointer depth and pinned transformation | Show construction |
+| Work | Alternating reveals | Inspect actual software |
+| Capabilities | Disclosure | Choose depth |
+| Experience | Drawn rules | Follow progression |
+| Contact | Color cut | Hold the invitation |
+
+### Verification
+
+The first look read as curiosity → surprise → confidence → clarity → trust.
+The invitation initially felt empty because the contact links vanished on
+lavender. Dark links restored the intended closing emphasis. The opening
+has the longest single interaction. On phones the object changes as it
+passes through the viewport. Reduced motion keeps a still knot.
+
+See [desktop](desktop.webp), [phone](mobile.webp) and [reduced motion](reduced.webp).
+Chrome sampled 26 positions in each run. The harness flagged the transition
+to Work in all three because the custom canvas and CSS have no engine cues.
+Six extra samples per interval showed Work moving by every pixel scrolled.
+Checked English and Arabic downloads, project dialogs and engineering views,
+keyboard entry, skills expansion and section navigation. Tested the rendered
+WebP fallback with WebGL disabled. Physical phone behavior remains unverified.
+
+## Original interview
+
 Self-authored under explicit creative delegation. The visitor audience and main action came from the interview.
 
 - Creative direction, verbatim | “Use your judgment with the proposed direction”
